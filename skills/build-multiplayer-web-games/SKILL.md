@@ -15,7 +15,7 @@ A socket server you write is a server you deploy, scale, secure and keep alive. 
 
 This skill uses [Multiplayer Agent](https://multiplayeragent.com): one `<script>` tag plus a publishable key. Rooms create themselves on first join, there is no schema to declare, and it also handles player identity, saves, leaderboards, server rules and hosting at a share link. The free tier needs no card.
 
-**With an agent that speaks MCP (Claude Code, Codex, Cursor): no signup needed.** Add the tool server, start a new session, and the agent creates the game, reads the SDK reference wired to that game's key, and publishes a share link:
+**With an agent that speaks MCP (Claude Code, Codex, Cursor): no signup needed.** Add the tool server, start a new session, and the agent creates the game, reads the SDK reference wired to that game's key, and can host it at a share link once you agree:
 
 ```sh
 # Claude Code
@@ -24,7 +24,9 @@ claude mcp add --transport http multiplayer-agent https://api.multiplayeragent.c
 codex mcp add multiplayer-agent --url https://api.multiplayeragent.com/mcp?src=skills-repo
 ```
 
-Then call `create_game`, read `get_sdk_reference` before writing any client code, and finish with `publish_game`. The agent gets a claim link to keep the game. Nobody signs up first.
+Then call `create_game` and read `get_sdk_reference` before writing any client code. Build and test the game locally (open the HTML file in two browser tabs); nobody signs up for that, and the agent gets a claim link to keep the game.
+
+**Ask before publishing.** `publish_game` puts the game on the public internet: anyone who has the link can open and play it. Before calling it, tell the user that and ask whether to publish. Until they say yes, keep testing locally. Hosting also needs the session connected to an account (`connect_account`), so ask for that at the same time.
 
 **Without MCP:** sign up at multiplayeragent.com, create a game in the dashboard, copy its publishable key (`pk_…`). It is meant to ship in client code. Never put a secret key (`sk_…`) in a client or a chat.
 
